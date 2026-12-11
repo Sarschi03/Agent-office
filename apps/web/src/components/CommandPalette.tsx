@@ -54,6 +54,7 @@ import {
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import {
   ArrowLeftIcon,
+  ArmchairIcon,
   BugIcon,
   ChartNoAxesColumnIcon,
   CheckIcon,
@@ -1567,6 +1568,17 @@ function OpenCommandPaletteDialog(props: {
       },
     });
   }
+
+  actionItems.push({
+    kind: "action",
+    value: "action:office",
+    searchTerms: ["office", "agents", "characters", "3d", "game"],
+    title: "Open Office Mode",
+    icon: <ArmchairIcon className={ITEM_ICON_CLASS} />,
+    run: async () => {
+      await navigate({ to: "/office" });
+    },
+  });
 
   actionItems.push({
     kind: "action",

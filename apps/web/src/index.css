@@ -168,6 +168,12 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
    the variables and Settings -> Appearance can override them at runtime. The
    default stacks are mirrored in `appearanceFonts.ts`. */
 @theme {
+  --color-office-paper: #eee8dc;
+  --color-office-ink: #4c5147;
+  --color-office-muted: #726b5e;
+  --color-office-glow: #faf5e9;
+  --color-office-edge: #e4dfd5;
+  --color-office-sage: #7f9b79;
   --font-sans:
     -apple-system, BlinkMacSystemFont, "Inter Variable", "Segoe UI", system-ui, sans-serif;
   --font-mono:
@@ -2568,4 +2574,32 @@ code {
 [data-workspace-area]:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: -2px;
+}
+
+:root[data-office-mode="true"] {
+  color-scheme: light;
+  --background: var(--color-office-paper);
+  --foreground: var(--color-office-ink);
+  --card: var(--color-office-paper);
+  --card-foreground: var(--color-office-ink);
+  --popover: var(--color-office-glow);
+  --popover-foreground: var(--color-office-ink);
+  --muted: var(--color-office-edge);
+  --muted-foreground: var(--color-office-muted);
+  --accent: var(--color-office-glow);
+  --accent-foreground: var(--color-office-ink);
+  --primary: var(--color-office-ink);
+  --primary-foreground: var(--color-office-glow);
+  --secondary: var(--color-office-edge);
+  --secondary-foreground: var(--color-office-ink);
+  --border: color-mix(in srgb, var(--color-office-muted) 22%, var(--color-office-paper));
+  --input: var(--border);
+  --ring: var(--color-office-sage);
+  --sidebar: var(--color-office-paper);
+  --sidebar-foreground: var(--color-office-ink);
+  --sidebar-accent: var(--color-office-glow);
+  --sidebar-accent-foreground: var(--color-office-ink);
+  --sidebar-border: var(--border);
+  --contrast-muted-foreground: var(--color-office-muted);
+  --contrast-sidebar-muted-foreground: var(--color-office-muted);
 }

@@ -230,6 +230,59 @@
   ],
   "packageOverrides": [
     {
+      "name": "@react-three/fiber",
+      "version": "9.8.2",
+      "sourceUrl": "https://github.com/pmndrs/react-three-fiber",
+      "generatedNotice": {
+        "licenseId": "MIT",
+        "copyrights": ["Copyright (c) 2019-2025 Poimandres"]
+      }
+    },
+    {
+      "name": "@mediapipe/tasks-vision",
+      "version": "0.10.17",
+      "sourceUrl": "https://github.com/google-ai-edge/mediapipe",
+      "generatedNotice": {
+        "licenseId": "Apache-2.0"
+      }
+    },
+    {
+      "name": "webgl-constants",
+      "version": "1.1.1",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/TimvanScherpenzeel/webgl-constants",
+      "generatedNotice": {
+        "licenseId": "MIT",
+        "copyrights": ["Copyright (c) 2019 Tim van Scherpenzeel"]
+      }
+    },
+    {
+      "name": "maath",
+      "version": "0.10.8",
+      "sourceUrl": "https://github.com/pmndrs/maath",
+      "generatedNotice": {
+        "licenseId": "MIT",
+        "copyrights": ["Copyright © 2026 Isaac Mason"]
+      }
+    },
+    {
+      "name": "stats-gl",
+      "version": "2.4.2",
+      "sourceUrl": "https://github.com/RenaudRohlinger/stats-gl",
+      "generatedNotice": {
+        "licenseId": "MIT",
+        "copyrights": ["Copyright Renaud Rohlinger"]
+      }
+    },
+    {
+      "name": "draco3d",
+      "version": "1.5.9",
+      "sourceUrl": "https://github.com/google/draco",
+      "generatedNotice": {
+        "licenseId": "Apache-2.0"
+      }
+    },
+    {
       "name": "entities",
       "version": "8.1.0",
       "license": "BSD-2-Clause",

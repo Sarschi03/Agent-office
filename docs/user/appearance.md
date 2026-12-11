@@ -43,6 +43,42 @@ preference is saved separately on each device.
 
 ## Motion
 
+### Office Mode
+
+On web and desktop, open **Office Mode** from the sidebar or command palette. Each project gets
+an office floor with at least two residents. Simultaneous tasks get separate characters and desks;
+rooms grow from Cozy to Studio to Headquarters. Use **Shared project** to group related projects
+on one floor, or ungroup them later. Grouping changes the office view; tasks still use their
+original projects, providers, and permissions.
+
+Working characters sit at computers. Failed tasks, approvals, and questions show an exclamation
+bubble; open the coding session to respond. Idle residents wander, or dance if wearing headphones.
+Click an idle character and choose **Give a job** or **Customize**. Giving a job continues its
+thread; **New isolated task** opens the normal composer with a worktree, where you review and send
+the prompt. Office Mode blocks starting another task in a shared checkout that is already busy.
+
+In the dressing room, a still
+pixel-art portrait appears against a pixel-cloud image. Use the wardrobe table to rename the
+character, choose human, cat, or bunny, change clothing, colors, hair, and accessories, or assign
+its computer desk. Accessories can be combined. **Back to office** or Escape returns to the room.
+
+Choose **Furnish office** to decorate. Pick furniture from the catalog, then click the floor to
+place it. Clicking an existing piece picks it up; click its new floor position to put it down,
+or **Cancel** to keep its original position. The furniture list also lets you select a piece to
+rotate, recolor, or remove it. The arrow controls move furniture precisely on the grid.
+Green placement marks clear space; red marks an overlap, room boundary, or protected walking lane.
+Rugs can sit underneath furniture. **Undo last furniture change** restores recent layout edits,
+including removals and restoring the original room. Residents pause while you furnish. The pet
+shop adds cats, dogs, and bunnies for free; they wander and groom themselves between strolls.
+
+Animation never starts coding tasks. Motion can be paused and respects your system's reduced-motion
+preference. Drag to orbit, scroll to zoom, and use **Reset camera** to return to the isometric view.
+**Coding** returns to the original interface. Character appearances, floor groups, pets, furniture,
+lighting, and pause preferences are saved on this device and
+browser; they do not sync between devices. Office Mode requires WebGL.
+
+### Panel motion
+
 The main sidebar, right panel, and terminal drawer open and close immediately by default. Move the
 **Panel animations** slider above 0 ms to add motion, up to 400 ms, unless reduced motion is enabled
 in your operating system. Moving between threads always snaps to the selected thread's panel state

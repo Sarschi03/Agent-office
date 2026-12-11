@@ -1,153 +1,119 @@
-# T3 Code
+﻿# Agent Office
 
-T3 Code is an "agent harness control surface". It enables control of the agents on your machine with a best-in-class mobile app ([iOS](https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824), [Android](https://play.google.com/store/apps/details?id=com.t3tools.t3code)), [web app](https://app.t3.codes) and [Electron-based desktop app](https://t3.codes).
+A cozy 3D office for real AI coding agents, built as a fork of [T3 Code](https://github.com/pingdotgg/t3code).
 
-Works with your subscriptions on Claude Code, Codex, Cursor, Grok Build, OpenCode, Google Antigravity, and fx. If they're set up on your computer, T3 Code can control them.
+Agent Office turns projects and coding threads into an interactive workspace populated by customizable characters. Watch agents work at their computers, notice when they need your attention, and give them their next job from inside the office.
 
-## "Wait, what are you selling me?"
+The original T3 Code interface is available alongside Office Mode. Agent Office reuses its provider integrations, authentication, sessions, terminals, Git tools, and Electron desktop architecture.
 
-Nothing. We built T3 Code because we wanted the best possible development experience with agents. We were inspired by existing solutions like the Codex desktop app, Conductor, Claude Desktop and Cursor Glass, but none met our bar.
+## Features
 
-We wanted something performant, remote-ready, and truly open. If we ever go the wrong direction, we want you to have everything you need to fork and build the editor that you want.
+- **Live agents:** Characters reflect actual thread states. Working agents type at desks; questions, approvals, and failures show attention bubbles.
+- **A growing crew:** Each project has a persistent character identity, with additional characters for concurrent tasks and at least two residents per office.
+- **Three office sizes:** Cozy, Studio, and Headquarters adapt to the crew and available furniture space.
+- **Project floors:** Switch between independent project offices, or group related projects on a shared floor.
+- **Character customization:** Rename residents, choose human, cat, or bunny appearances, and change hair, clothing, colors, accessories, and desk assignments.
+- **A cloud dressing room:** Customize a still pixel-art character portrait against a pixel-cloud background.
+- **Idle personality:** Available characters stroll around; characters wearing headphones dance instead.
+- **Character actions:** Click a character to give it a job, customize it, or open its underlying coding session. Desktop job prompts appear in a floating conversation panel.
+- **Office furnishing:** Place, move, rotate, recolor, and remove procedural furniture using a grid with collision checks and undo.
+- **Office pets:** Adopt cats, dogs, and bunnies for free. Pets roam and perform playful grooming animations.
+- **Cozy presentation:** Isometric camera controls, soft lighting, matching light surroundings, and a day/evening toggle.
+- **Motion controls:** Pause animation or follow the system's reduced-motion preference.
 
-## Installation
+Characters, furniture, and pets are generated in code; no external 3D model downloads are required.
 
-> [!WARNING]
-> T3 Code currently supports Codex, Claude, Cursor, Grok Build, OpenCode, Antigravity, and fx. Install and authenticate at least one provider before use:
->
-> - Codex: install [Codex CLI](https://developers.openai.com/codex/cli) and run `codex login`
-> - Claude: install [Claude Code](https://claude.com/product/claude-code) and run `claude auth login`
-> - Cursor: install [Cursor CLI](https://cursor.com/cli) and run `agent login`
-> - Grok Build: install [Grok Build CLI](https://x.ai/cli) and run `grok login`
-> - OpenCode: install [OpenCode](https://opencode.ai) and run `opencode auth login`
-> - Antigravity: enable it in Settings, then use **Install Antigravity** and **Sign in with Google**. No CLI is required.
-> - fx: install [fx](https://fx.sh) and run `fx login` on the machine running the T3 Code server ([setup guide](./docs/user/providers-fx.md))
+## Run locally
 
-### Command line
+### Install vp
 
-```bash
-curl -fsSL https://t3.codes/install.sh | sh
-```
+This repository uses [Vite+](https://viteplus.dev/guide/) and its `vp` command. Use the Node version pinned in `package.json` when working on this checkout.
 
-On Windows, in PowerShell:
+**Windows PowerShell:**
 
 ```powershell
-irm https://t3.codes/install.ps1 | iex
-```
-
-Then run `t3` to start the server and open the local web app. `t3 service install` keeps it running in the background, `t3 update` moves to a newer release, and `t3 --help` has the full reference.
-
-To try it once without installing, run `npx t3@latest` instead.
-
-### Desktop app
-
-Install the latest version of the desktop app from [GitHub Releases](https://github.com/pingdotgg/t3code/releases), or from your favorite package registry:
-
-#### Windows (`winget`)
-
-```bash
-winget install T3Tools.T3Code
-```
-
-#### Windows (`scoop`)
-
-```bash
-scoop install extras/t3code
-```
-
-#### macOS (Homebrew)
-
-```bash
-brew install --cask t3-code
-```
-
-#### Debian, Ubuntu (`.deb`)
-
-Download the `.deb` from [GitHub Releases](https://github.com/pingdotgg/t3code/releases), then:
-
-```bash
-sudo apt install ./T3-Code-*.deb
-```
-
-#### Arch Linux (AUR)
-
-Stable:
-
-```bash
-yay -S t3code-bin
-```
-
-Nightly:
-
-```bash
-yay -S t3code-nightly-bin
-```
-
-The AUR packaging is maintained in this repository under [`packaging/aur`](./packaging/aur).
-
-#### Nix (nixpkgs)
-
-```bash
-nix profile add github:NixOS/nixpkgs/nixos-unstable#t3code
-```
-
-The package is maintained in [nixpkgs](https://github.com/NixOS/nixpkgs/tree/nixos-unstable/pkgs/by-name/t3/t3code)
-and includes the desktop app (`t3code-desktop`) and the `t3` command.
-See [Nix installation](./docs/user/install.md#nix-nixpkgs) for NixOS configuration and updates.
-
-## Some notes
-
-We are very very early in this project. Expect bugs.
-
-We are (mostly) not accepting contributions yet. Small fixes may be considered. Big features will not be.
-
-## Documentation
-
-Full docs live in [docs/](./docs). There's no docs site yet.
-
-- [FAQ](./docs/user/faq.md)
-- [Install and first run](./docs/user/install.md)
-- [Permission modes](./docs/user/permission-modes.md)
-- [Keyboard shortcuts](./docs/user/keybindings.md)
-- [Project settings](./docs/user/project-settings.md)
-- [Appearance preferences](./docs/user/appearance.md)
-- [Remote access from a phone or another machine](./docs/user/remote-access.md)
-- [Connect Claude Code, Codex, ChatGPT and other agents over MCP](./docs/user/outside-agents.md)
-- [Keeping app and server in sync](./docs/user/updating.md)
-- [Source control integrations](./docs/user/source-control.md)
-- Multiple accounts: [Codex](./docs/user/providers-codex.md) · [Claude](./docs/user/providers-claude.md)
-- [Run T3 Code as a background service](./docs/user/background-service.md)
-
-Building from source? Start at [docs/internals/overview.md](./docs/internals/overview.md).
-
-## If you REALLY want to contribute still.... read this first
-
-### Install `vp`
-
-T3 Code uses Vite+ so you'll need to install the global `vp` command-line tool.
-
-#### macOS / Linux
-
-```bash
-curl -fsSL https://vite.plus | bash
-```
-
-#### Windows
-
-```bash
 irm https://vite.plus/ps1 | iex
 ```
 
-Checkout their getting started guide for more information: https://viteplus.dev/guide/
+**macOS / Linux:**
 
-### Install dependencies
-
-```bash
-vp i
+```sh
+curl -fsSL https://vite.plus | bash
 ```
 
-Read [CONTRIBUTING.md](./CONTRIBUTING.md) before reporting a bug or opening a PR.
+Reopen your terminal after installation if `vp` is not recognized. On Windows, the executable is normally installed in `%LOCALAPPDATA%\vite-plus\bin`.
 
-Have a feature request? Start an [Ideas discussion](https://github.com/pingdotgg/t3code/discussions/categories/ideas).
+### Clone, install, and start
 
-Need support? Join the [Discord](https://discord.gg/jn4EGJjrvv).
+```sh
+git clone https://github.com/Sarschi03/Agent-office.git
+cd Agent-office
+vp i
+vp run dev --home-dir .t3
+```
+
+Use the complete pairing URL printed by the server to connect your browser. The development ports can vary; use the URL from your terminal.
+
+The explicit `--home-dir .t3` keeps development data inside this checkout. Do not point development at an installed T3 Code instance's live data directory.
+
+Once connected, open **Office Mode** from the sidebar or command palette. Use **Coding** to return to the original interface.
+
+### Connect a coding provider
+
+Real coding tasks use the providers supported by the underlying T3 Code checkout. Install and authenticate your chosen provider, then configure it through T3 Code's normal settings and composer. Provider access and usage costs remain your responsibility.
+
+For a local demonstration without a paid agent turn, the development server registers **Replay (dev)** with recorded scenarios. These are replayed fixtures rather than live model output.
+
+### Desktop development
+
+```sh
+vp run dev:desktop --home-dir .t3
+```
+
+The repository retains Electron tooling for Windows, macOS, and Linux. Agent Office is currently a source-development project; it does not yet publish its own packaged desktop releases. Installing upstream T3 Code will not install this fork's Office Mode.
+
+## Using the office
+
+1. Add projects through the existing T3 Code interface. Their threads appear in the corresponding office.
+2. Select a floor to see that project's crew. Use **Shared project** to bring related projects together.
+3. Click an available character and choose **Give a job** or **Customize**.
+4. Continue an existing thread from its job prompt, or choose **New isolated task** to review a new task in the normal composer with a worktree selected.
+5. Open a character's coding session to answer questions, approve requests, inspect output, or use the terminal and Git tools.
+6. Choose **Furnish office** to edit the room or adopt a pet.
+
+Animations never launch coding actions. Existing-thread jobs use the normal guarded T3 command path. The office blocks starting another task in a shared checkout that is already busy, and desks used by active tasks are protected from furniture edits.
+
+## Current scope
+
+Office Mode is available in the web frontend and the Electron desktop client that wraps it. The separate React Native mobile client retains the existing T3 Code experience.
+
+Shared floors organize existing projects and sessions visually. They do not automatically plan work, delegate tasks, merge changes, or create a separate orchestration runtime.
+
+Appearance settings, office groups, pets, furniture layouts, lighting, and motion preferences are stored locally in the current browser or desktop profile. They do not sync between devices. The 3D office requires WebGL.
+
+Automated checks cover task-state mapping, project grouping, checkout guards, desk allocation, layout collision rules, and React compiler compatibility. Interactive visual and animation verification remains work in progress.
+
+## Technology and repository
+
+- **Frontend:** React, TypeScript, Vite, React Three Fiber, Three.js, and Drei.
+- **Desktop:** Electron, using the existing T3 Code packaging architecture.
+- **Agent infrastructure:** T3 Code's Node server, typed WebSocket contracts, orchestration, and provider adapters.
+- **Package tooling:** Vite+ (`vp`) and the repository's existing workspace setup.
+
+| Location                               | Purpose                                                                    |
+| -------------------------------------- | -------------------------------------------------------------------------- |
+| `apps/web/src/components/office`       | Office scene, characters, wardrobe, furniture, pets, and live task adapter |
+| `apps/web/src/routes/_chat.office.tsx` | Office Mode route                                                          |
+| `apps/server`                          | Existing server, orchestration, and agent providers                        |
+| `apps/desktop`                         | Electron shell and desktop tooling                                         |
+| `apps/mobile`                          | Existing React Native client                                               |
+| `packages/client-runtime`              | Shared client state and command infrastructure                             |
+| `packages/contracts`                   | Typed client/server contracts                                              |
+
+See the [development guide](docs/operations/development.md) for additional setup and the [appearance guide](docs/user/appearance.md#office-mode) for Office Mode usage.
+
+## Credits and license
+
+Agent Office is based on [T3 Code by T3 Tools](https://github.com/pingdotgg/t3code). This fork preserves the existing application architecture and upstream history.
+
+Distributed under the [MIT license](LICENSE). Upstream copyright and third-party notices are retained.
