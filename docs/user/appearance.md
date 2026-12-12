@@ -51,6 +51,12 @@ rooms grow from Cozy to Studio to Headquarters. Use **Shared project** to group 
 on one floor, or ungroup them later. Grouping changes the office view; tasks still use their
 original projects, providers, and permissions.
 
+Choose **Settings > Appearance > Office Mode** or use the palette button in the room. Beige and
+Rose are light themes. Midnight and Espresso are dark. In **Custom**, select Background or Accent,
+then use the color wheel and brightness slider. Your choice stays fixed throughout the day.
+The sun and moon button changes the room lighting separately for each theme. Leaving Office Mode
+restores your coding theme.
+
 Working characters sit at computers. Failed tasks, approvals, and questions show an exclamation
 bubble; open the coding session to respond. Idle residents wander, or dance if wearing headphones.
 Click an idle character and choose **Give a job** or **Customize**. Giving a job continues its

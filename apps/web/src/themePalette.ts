@@ -775,6 +775,11 @@ function standardStatusColors(canvas: ThemeRgbColor): {
   };
 }
 
+export function themeAppearanceForBackground(background: string): ThemeAppearance {
+  const rgb = parseThemeRgbColor(background, { r: 255, g: 255, b: 255 });
+  return themeRelativeLuminance(rgb) < 0.179 ? "dark" : "light";
+}
+
 export function createVividThemeColors(
   appearance: ThemeAppearance,
   backgroundValue: string,

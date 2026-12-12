@@ -1,17 +1,14 @@
-export const OFFICE_ANIMATIONS = [
-  "roaming",
-  "idle",
-  "walking",
-  "sitting",
-  "typing",
-  "thinking",
-  "waiting",
-  "celebrating",
-  "error",
-  "dancing",
-] as const;
-
-export type OfficeAnimation = (typeof OFFICE_ANIMATIONS)[number];
+export type OfficeAnimation =
+  | "roaming"
+  | "idle"
+  | "walking"
+  | "sitting"
+  | "typing"
+  | "thinking"
+  | "waiting"
+  | "celebrating"
+  | "error"
+  | "dancing";
 
 export const OFFICE_RESIDENTS = [
   {
@@ -67,17 +64,4 @@ export type OfficeResident = Omit<
   position: readonly [number, number, number];
   desk: number;
   patrolId?: (typeof OFFICE_RESIDENTS)[number]["id"];
-};
-
-export const ANIMATION_LABELS: Record<OfficeAnimation, string> = {
-  roaming: "Wandering",
-  idle: "Idle",
-  walking: "Walking",
-  sitting: "Sitting",
-  typing: "Typing",
-  thinking: "Thinking",
-  waiting: "Waiting for input",
-  celebrating: "Celebrating",
-  error: "Encountering an error",
-  dancing: "Dancing",
 };

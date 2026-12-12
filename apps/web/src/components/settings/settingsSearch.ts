@@ -310,6 +310,12 @@ export const SETTINGS_SEARCH_ITEMS = [
     targetId: "appearance",
   },
   {
+    id: "office-theme",
+    title: "Office Mode",
+    to: "/settings/appearance",
+    searchTerms: ["office theme beige pink rose midnight espresso custom color wheel"],
+  },
+  {
     // Prefixed because the slider control already owns the `appearance-contrast` id.
     id: "setting-appearance-contrast",
     title: "Contrast",

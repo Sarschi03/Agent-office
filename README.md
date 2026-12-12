@@ -1,4 +1,4 @@
-﻿# Agent Office
+# Agent Office
 
 A cozy 3D office for real AI coding agents, built as a fork of [T3 Code](https://github.com/pingdotgg/t3code).
 
@@ -80,6 +80,7 @@ The repository retains Electron tooling for Windows, macOS, and Linux. Agent Off
 4. Continue an existing thread from its job prompt, or choose **New isolated task** to review a new task in the normal composer with a worktree selected.
 5. Open a character's coding session to answer questions, approve requests, inspect output, or use the terminal and Git tools.
 6. Choose **Furnish office** to edit the room or adopt a pet.
+7. Choose **Settings > Appearance > Office Mode** to set a fixed office theme or pick custom background and accent colors.
 
 Animations never launch coding actions. Existing-thread jobs use the normal guarded T3 command path. The office blocks starting another task in a shared checkout that is already busy, and desks used by active tasks are protected from furniture edits.
 

@@ -1,11 +1,17 @@
 /* oxlint-disable shadcn/no-raw-colors -- Pixel artwork uses its own illustration palette. */
 import type { CharacterAppearance } from "./officeAppearance";
 
-export function OfficeCharacterPortrait({ appearance }: { appearance: CharacterAppearance }) {
+export function OfficeCharacterPortrait({
+  appearance,
+  avatar = false,
+}: {
+  appearance: CharacterAppearance;
+  avatar?: boolean;
+}) {
   const human = appearance.species === "human";
   return (
     <svg
-      viewBox="0 0 160 200"
+      viewBox={avatar ? "24 2 112 112" : "0 0 160 200"}
       role="img"
       aria-label={`Still portrait of ${appearance.name || "your resident"}, ${appearance.species}, wearing ${appearance.outfit}`}
       shapeRendering="crispEdges"

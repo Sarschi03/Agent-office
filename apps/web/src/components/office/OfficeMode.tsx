@@ -1,4 +1,4 @@
-﻿import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
+import { Component, lazy, Suspense, useRef, useState, type ReactNode } from "react";
 import {
   ArmchairIcon,
   ArrowLeftIcon,
@@ -7,6 +7,7 @@ import {
   RabbitIcon,
   LayersIcon,
   MoonIcon,
+  PaletteIcon,
   PauseIcon,
   PlayIcon,
   SunIcon,
@@ -25,6 +26,8 @@ import { Textarea } from "../ui/textarea";
 import { SidebarInset } from "../ui/sidebar";
 import { WorkspacePageHeader } from "../WorkspacePageHeader";
 import { useNavigateToMainApp } from "../sidebar/mainAppLocation";
+import { OfficeCharacterPortrait } from "./OfficeCharacterPortrait";
+import { useActiveOfficeTheme } from "./officeTheme";
 import { useLocalStorage } from "../../hooks/useLocalStorage";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { useNewThreadHandler } from "../../hooks/useHandleNewThread";
@@ -247,7 +250,12 @@ export function OfficeMode() {
     false,
     Schema.Boolean,
   );
-  const [evening, setEvening] = useLocalStorage("agent-office.evening.v1", false, Schema.Boolean);
+  const { palette, mode } = useActiveOfficeTheme();
+  const [evening, setEvening] = useLocalStorage(
+    `agent-office.evening.v2:${palette.id}:${mode}`,
+    mode === "dark",
+    Schema.Boolean,
+  );
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const [cameraRevision, setCameraRevision] = useState(0);
   const [sceneRevision, setSceneRevision] = useState(0);
@@ -268,14 +276,6 @@ export function OfficeMode() {
   const workingCount = agents.filter(
     (agent) => states[agent.id] === "working" || states[agent.id] === "preparing",
   ).length;
-
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- applies the office palette only while this route is mounted and restores the coding theme on exit
-  useEffect(() => {
-    document.documentElement.dataset.officeMode = "true";
-    return () => {
-      delete document.documentElement.dataset.officeMode;
-    };
-  }, []);
 
   const chooseFloor = (id: string) => {
     setFloorId(id);
@@ -448,7 +448,7 @@ export function OfficeMode() {
   const jobForm =
     interaction === "job" && (canCustomize || newTask) ? (
       <form
-        className="flex w-72 max-w-full flex-col gap-3 rounded-2xl border border-border bg-office-glow p-4 shadow-lg"
+        className="flex w-72 max-w-full flex-col gap-3 rounded-lg border border-border bg-popover text-popover-foreground p-4 shadow-md"
         onPointerDown={(event) => event.stopPropagation()}
         onSubmit={(event) => {
           event.preventDefault();
@@ -513,7 +513,7 @@ export function OfficeMode() {
       <WorkspacePageHeader electron={isElectron}>
         <div className="flex min-w-0 flex-1 items-center gap-2">
           <ArmchairIcon className="size-4" />
-          <span className="truncate text-sm font-medium">{floor.name}</span>
+          <span className="truncate text-sm font-medium">Office Mode</span>
           <span className="text-3xs text-muted-foreground">{room.name}</span>
         </div>
         <div className="flex gap-2 [-webkit-app-region:no-drag]">
@@ -538,10 +538,10 @@ export function OfficeMode() {
       ) : (
         <div className="flex min-h-0 flex-1 flex-col overflow-auto lg:flex-row lg:overflow-hidden">
           <nav
-            className="flex shrink-0 gap-2 overflow-auto border-b border-border bg-office-edge/40 p-3 lg:w-40 lg:flex-col lg:border-r lg:border-b-0"
+            className="flex shrink-0 gap-1 overflow-auto border-b border-sidebar-border bg-sidebar text-sidebar-foreground p-2 lg:w-44 lg:flex-col lg:border-r lg:border-b-0"
             aria-label="Office floors"
           >
-            <p className="hidden px-2 py-2 font-mono text-3xs tracking-widest text-muted-foreground uppercase lg:block">
+            <p className="hidden px-2 py-2 text-xs font-medium text-muted-foreground lg:block">
               Project floors
             </p>
             {floors.map((entry, index) => (
@@ -551,15 +551,15 @@ export function OfficeMode() {
                 aria-current={entry.id === floor.id ? "page" : undefined}
                 onClick={() => chooseFloor(entry.id)}
                 className={cn(
-                  "flex min-w-28 items-center gap-2 rounded-xl border p-3 text-left text-xs outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring lg:min-w-0",
-                  entry.id === floor.id
-                    ? "border-primary/40 bg-background"
-                    : "border-transparent hover:bg-background/50",
+                  "flex min-w-28 items-center gap-2.5 rounded-md p-2 text-left text-xs outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring lg:min-w-0",
+                  entry.id === floor.id ? "bg-sidebar-row-selected" : "hover:bg-sidebar-row-hover",
                 )}
               >
                 <LayersIcon className="size-4 shrink-0" />
                 <span className="min-w-0">
-                  <span className="block text-3xs text-muted-foreground">Floor {index + 1}</span>
+                  <span className="block text-3xs text-sidebar-muted-foreground">
+                    Floor {index + 1}
+                  </span>
                   <span className="block truncate font-medium">{entry.name}</span>
                 </span>
               </button>
@@ -588,29 +588,36 @@ export function OfficeMode() {
             ) : null}
           </nav>
           <section
-            className="relative flex min-h-[430px] min-w-0 flex-1 flex-col overflow-hidden bg-radial from-office-glow to-office-edge lg:min-h-0"
+            className="relative flex min-h-[430px] min-w-0 flex-1 flex-col overflow-hidden bg-radial from-background to-sidebar text-foreground lg:min-h-0"
             aria-label="Live office scene"
           >
-            <div className="pointer-events-none absolute top-6 left-6 z-10">
-              <p className="font-mono text-3xs tracking-widest text-office-muted uppercase">
-                {workingCount} working / preparing
-              </p>
-              <h1 className="mt-2 text-2xl font-semibold tracking-tight">{floor.name}</h1>
-              <p className="mt-2 text-2xs text-office-muted">
-                {agents.length} residents · {floor.projects.length} projects · live thread state
-              </p>
-            </div>
-            <div className="absolute top-4 right-4 z-20 flex gap-2">
+            <div className="absolute inset-x-4 top-4 z-20 flex items-center gap-1">
+              <div className="min-w-0 flex-1">
+                <h1 className="truncate text-base font-semibold">{floor.name}</h1>
+                <p className="text-xs text-muted-foreground">
+                  {workingCount} of {agents.length} active
+                </p>
+              </div>
               <Button
-                variant="outline"
+                variant="ghost"
                 size="icon-sm"
+                aria-label="Office theme"
+                title="Office theme"
+                onClick={() => void navigate({ to: "/settings/appearance", hash: "office-theme" })}
+              >
+                <PaletteIcon />
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-pressed={evening}
                 aria-label="Toggle evening lighting"
                 onClick={() => setEvening(!evening)}
               >
                 {evening ? <MoonIcon /> : <SunIcon />}
               </Button>
               <Button
-                variant="outline"
+                variant="ghost"
                 size="icon-sm"
                 aria-label="Reset camera"
                 onClick={() => setCameraRevision((current) => current + 1)}
@@ -618,7 +625,7 @@ export function OfficeMode() {
                 <RotateCcwIcon />
               </Button>
               <Button
-                variant="outline"
+                variant="ghost"
                 size="icon-sm"
                 aria-label={paused ? "Resume animations" : "Pause animations"}
                 disabled={reducedMotion}
@@ -685,22 +692,23 @@ export function OfficeMode() {
                 )}
               </SceneBoundary>
             </div>
-            <p className="relative px-6 pb-4 text-2xs text-office-muted">
+            <p className="relative px-6 pb-4 text-2xs text-muted-foreground">
               {editing
                 ? "Click furniture to move it · Click a clear floor square to place"
-                : "Click a resident for its job / wardrobe menu · ! means attention is needed"}
+                : "Select a resident to give a job or customize · ! means attention is needed"}
             </p>
           </section>
           <aside
-            className="flex w-full shrink-0 flex-col gap-5 border-t border-border bg-office-paper p-5 lg:w-80 lg:overflow-y-auto lg:border-t-0 lg:border-l"
+            className="flex w-full shrink-0 flex-col gap-4 border-t border-sidebar-border bg-sidebar text-sidebar-foreground p-4 lg:w-72 lg:overflow-y-auto lg:border-t-0 lg:border-l"
             aria-label="Office controls"
           >
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-3 gap-1 border-b border-sidebar-border pb-3">
               {(["residents", "furnish", "teams"] as const).map((tab) => (
                 <Button
                   key={tab}
                   size="compact"
-                  variant={panel === tab ? "secondary" : "outline"}
+                  aria-pressed={panel === tab}
+                  variant={panel === tab ? "secondary" : "ghost"}
                   onClick={() => {
                     setPanel(tab);
                     setDraft(null);
@@ -904,25 +912,27 @@ export function OfficeMode() {
               </>
             ) : (
               <>
-                <h2 className="text-lg font-semibold">Your crew</h2>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  disabled={!selected.project || !canOperate}
-                  onClick={() => {
-                    setNewTask(true);
-                    setInteraction("job");
-                  }}
-                >
-                  New isolated task
-                </Button>
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="text-sm font-medium">Your crew</h2>
+                  <Button
+                    size="compact"
+                    variant="ghost"
+                    disabled={!selected.project || !canOperate}
+                    onClick={() => {
+                      setNewTask(true);
+                      setInteraction("job");
+                    }}
+                  >
+                    New isolated task
+                  </Button>
+                </div>
                 {!floor.projects.length ? (
                   <p className="text-xs text-muted-foreground">
                     Add a project in the T3 sidebar to connect real tasks. These two companions keep
                     the lobby company.
                   </p>
                 ) : null}
-                <div className="flex flex-col gap-2">
+                <div className="-mx-2 flex flex-col gap-1">
                   {agents.map((agent) => (
                     <button
                       key={agent.id}
@@ -930,29 +940,33 @@ export function OfficeMode() {
                       aria-pressed={selected.id === agent.id}
                       onClick={() => selectAgent(agent.id)}
                       className={cn(
-                        "flex gap-3 rounded-xl border p-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+                        "flex items-center gap-2.5 rounded-md p-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
                         selected.id === agent.id
-                          ? "border-primary/40 bg-office-glow"
-                          : "border-border hover:bg-office-glow/50",
+                          ? "bg-sidebar-row-selected"
+                          : "hover:bg-sidebar-row-hover",
                       )}
                     >
                       <span
-                        style={{ backgroundColor: appearances[agent.id]!.shirt }}
-                        className="flex size-9 shrink-0 items-center justify-center rounded-lg font-semibold text-white"
+                        style={{
+                          backgroundColor: `color-mix(in srgb, ${appearances[agent.id]!.shirt} 20%, var(--background))`,
+                        }}
+                        className="size-11 shrink-0 overflow-hidden rounded-md"
                         aria-hidden="true"
                       >
-                        {appearances[agent.id]!.name.slice(0, 1)}
+                        <OfficeCharacterPortrait avatar appearance={appearances[agent.id]!} />
                       </span>
                       <span className="min-w-0">
                         <span className="block truncate text-sm font-medium">
                           {appearances[agent.id]!.name}
                         </span>
-                        <span className="block text-2xs text-muted-foreground">
+                        <span className="block text-2xs text-sidebar-muted-foreground">
                           {AGENT_STATE_LABELS[states[agent.id] ?? "idle"]}
                         </span>
-                        <span className="block truncate text-3xs text-muted-foreground">
-                          {agent.thread?.title ?? "Ready for a new task"}
-                        </span>
+                        {agent.thread ? (
+                          <span className="block truncate text-3xs text-sidebar-muted-foreground">
+                            {agent.thread.title}
+                          </span>
+                        ) : null}
                       </span>
                     </button>
                   ))}
@@ -986,28 +1000,26 @@ export function OfficeMode() {
                     </Button>
                   ) : null}
                 </div>
-                <div className="rounded-xl border border-border bg-office-glow/50 p-4 text-xs leading-relaxed">
-                  <p className="font-medium">
-                    {selected.thread?.title ?? selected.project?.title ?? "Office companion"}
-                  </p>
-                  <p className="mt-2 text-muted-foreground">{AGENT_STATE_LABELS[state]}</p>
-                  {state === "error" ? (
-                    <p className="mt-2 text-muted-foreground">
-                      {selected.thread?.runtime?.lastError ??
-                        "Open the coding session to inspect the failure."}
-                    </p>
-                  ) : null}
-                  {state === "attention" ? (
-                    <p className="mt-2 text-muted-foreground">
-                      {selected.thread?.hasPendingApprovals
-                        ? "An approval is waiting."
-                        : selected.thread?.hasPendingUserInput
-                          ? "The agent has a question."
-                          : "This task is waiting."}{" "}
-                      Open its session to respond.
-                    </p>
-                  ) : null}
-                </div>
+                {state === "error" || state === "attention" ? (
+                  <div className="border-t border-sidebar-border pt-2 text-xs leading-relaxed">
+                    {state === "error" ? (
+                      <p className="mt-2 text-muted-foreground">
+                        {selected.thread?.runtime?.lastError ??
+                          "Open the coding session to inspect the failure."}
+                      </p>
+                    ) : null}
+                    {state === "attention" ? (
+                      <p className="mt-2 text-muted-foreground">
+                        {selected.thread?.hasPendingApprovals
+                          ? "An approval is waiting."
+                          : selected.thread?.hasPendingUserInput
+                            ? "The agent has a question."
+                            : "This task is waiting."}{" "}
+                        Open its session to respond.
+                      </p>
+                    ) : null}
+                  </div>
+                ) : null}
               </>
             )}
             {message ? (

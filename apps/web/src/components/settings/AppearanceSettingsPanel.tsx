@@ -31,6 +31,7 @@ import {
   SettingsRow,
   SettingsSection,
 } from "./settingsLayout";
+import { OfficeThemeSettings } from "./OfficeThemeSettings";
 import { searchableSetting } from "./settingsSearch";
 import { AdvancedSettings } from "./AdvancedSettings";
 import { PanelAnimationsPreview } from "./PanelAnimationsPreview";
@@ -161,6 +162,8 @@ export function AppearanceSettingsPanel() {
           />
         </div>
       </SettingsSection>
+
+      <OfficeThemeSettings />
 
       <SettingsSection id="appearance-interface" title="Interface">
         <SettingsRow
